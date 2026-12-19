@@ -1,1 +1,1 @@
-Quiz=1
+BatteryCharge=90%
