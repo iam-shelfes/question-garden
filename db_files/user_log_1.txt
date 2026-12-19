@@ -1,1 +1,1 @@
-BatteryCharge=90%
+BatteryCharge=YAAAAA
