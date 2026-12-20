@@ -1,10 +1,7 @@
 local socket = require("socket")
-local data = io.open("db_files/server_collection.txt", "w")
-
 
 -- Settings
 local server = socket.bind("0.0.0.0", 3000)
-
 
 while true do
     os.execute("clear")
@@ -14,11 +11,10 @@ while true do
     local line = client:receive("*a")
 
     local data = io.open("db_files/server_collection.txt", "w")
-    data:write(line .. "\n")
-    data:flush()
+    data:write(tostring(line))
+    data:close()
 
-    print("Saved")
-    client:close() 
+    client:close()
 end
 
 server:close()
