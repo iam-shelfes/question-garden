@@ -6,3 +6,75 @@ if userInfo then
     print(data)
     userInfo:close()
 end
+
+
+
+
+
+
+local socket = require("socket")
+local userInfo = io.open("db_files/user_log_1.txt", "r")
+
+local data = userInfo:read("*a")
+userInfo:close()
+
+-- Settings
+local client = socket.connect("127.0.0.1", 3000)
+client:send(data)
+client:close()
+
+
+local socket = require("socket")
+
+-- Settings
+local server = socket.bind("0.0.0.0", 3000)
+
+while true do
+    os.execute("clear")
+    print("waiting!")
+    local client = server:accept()
+    os.execute("clear")
+    local line = client:receive("*a")
+
+    local data = io.open("db_files/server_collection.txt", "w")
+    data:write(tostring(line))
+    data:close()
+
+    client:close()
+end
+
+server:close()
+
+
+local socket = require("socket")
+
+-- settings
+local server = socket.bind("0.0.0.0", 3000)
+
+while true do
+    os.execute("clear")
+    print("waiting!")
+    local client = server:accept()
+    os.execute("clear")
+    local line = client:receive("*a")
+
+    local data = io.open("db_files/server_collection.txt", "w")
+    data:write(tostring(line))
+    data:close()
+    local data = io.open("db_files/server_collecttion.txt", "w")
+
+    client:close()
+end
+
+server:close()
+
+
+while true do
+    os.execute("clear")
+    print("waiting!")
+    local client = server:accept()
+    os.execute("clear")
+    local line = client:receive("*a")
+
+    local data = io.open("dbfiles")
+end
